@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOT HUMANS | Free Fire India Esports</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      background: #06060b;
+      background-image: linear-gradient(rgba(255,42,95,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.06) 1px, transparent 1px);
+      background-size: 35px 35px;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    nav {
+      position: fixed; top: 0; width: 100%; padding: 14px 6%;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(6,6,11,0.95); border-bottom: 1px solid #ff2a5f; z-index: 99;
+    }
+    .logo { font-size: 1.25rem; font-weight: 900; color: #ff2a5f; letter-spacing: 2px; }
+    .nav-links a { color: #fff; text-decoration: none; margin-left: 14px; font-weight: 700; font-size: 0.85rem; }
+    .hero {
+      min-height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 100px 20px 40px;
+    }
+    .badge { padding: 6px 16px; border: 1px solid #ffb800; color: #ffb800; border-radius: 50px; font-size: 0.8rem; font-weight: 700; margin-bottom: 15px; }
+    .hero h1 { font-size: 2.8rem; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 25px rgba(255,42,95,0.8); }
+    .hero h1 span { color: #ff2a5f; }
+    .hero p { max-width: 520px; color: #9ca3af; margin: 15px 0 28px; line-height: 1.5; }
+    .btn {
+      padding: 13px 24px; font-weight: 800; text-transform: uppercase; text-decoration: none;
+      border-radius: 6px; display: inline-block; margin: 5px; cursor: pointer; font-size: 0.85rem;
+    }
+    .btn-primary { background: linear-gradient(45deg, #ff2a5f, #ff5e3a); color: #fff; border: none; }
+    .btn-outline { border: 1px solid #00f0ff; color: #00f0ff; background: rgba(0,240,255,0.1); }
+    .btn-insta {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff; border: none; box-shadow: 0 0 18px rgba(220, 39, 67, 0.5);
+    }
+    section { padding: 60px 6%; }
+    .title { text-align: center; margin-bottom: 35px; }
+    .title h2 { font-size: 1.9rem; text-transform: uppercase; }
+    .title span { color: #ff2a5f; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 1100px; margin: auto; }
+    .card {
+      background: #12121e; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 24px 18px; text-align: center;
+    }
+    .tag {
+      display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 0.75rem;
+      font-weight: 800; margin-bottom: 15px; border: 1px solid #ff2a5f; color: #ff2a5f; background: rgba(255,42,95,0.15);
+    }
+    .tag.gold { border-color: #ffb800; color: #ffb800; background: rgba(255,184,0,0.15); }
+    .tag.cyan { border-color: #00f0ff; color: #00f0ff; background: rgba(0,240,255,0.15); }
+    .tag.purple { border-color: #b537f2; color: #d580ff; background: rgba(181,55,242,0.15); }
+    .photo {
+      width: 115px; height: 115px; margin: 0 auto 14px; border-radius: 50%;
+      object-fit: cover; object-position: top center; display: block;
+      border: 3px solid #ff2a5f; box-shadow: 0 0 20px rgba(255,42,95,0.6);
+    }
+    .photo.gold-border { border-color: #ffb800; box-shadow: 0 0 22px rgba(255,184,0,0.7); }
+    .photo.cyan-border { border-color: #00f0ff; box-shadow: 0 0 22px rgba(0,240,255,0.7); }
+    .photo.purple-border { border-color: #b537f2; box-shadow: 0 0 22px rgba(181,55,242,0.7); }
+    .uid-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      color: #00f0ff; padding: 6px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; margin: 10px 0 15px;
+    }
+    .stats { display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; }
+    .stats span { display: block; color: #ffb800; font-weight: 800; }
+    .stats small { color: #9ca3af; font-size: 0.75rem; }
+    .join-box { max-width: 500px; margin: auto; background: #12121e; padding: 25px; border-radius: 14px; border: 1px solid #00f0ff; }
+    input, select {
+      width: 100%; padding: 12px; margin: 8px 0 15px; background: #08080f;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff;
+    }
+    footer { text-align: center; padding: 30px 20px; color: #9ca3af; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; }
+    .insta-link {
+      display: inline-block; margin-bottom: 12px; color: #ff5e8e; font-weight: 800;
+      text-decoration: none; border: 1px solid rgba(255, 94, 142, 0.4);
+      padding: 8px 18px; border-radius: 50px; background: rgba(255, 94, 142, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">NOT HUMANS</div>
+    <div class="nav-links">
+      <a href="#roster">ROSTER</a>
+      <a href="#challenge">CHALLENGE</a>
+      <a href="https://instagram.com" target="_blank">INSTAGRAM</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">🔥 FULL 4-MAN ROSTER LOCKED</div>
+    <h1>NOT <span>HUMANS</span></h1>
+    <p>Beyond human limits. Our 4-man Free Fire India esports lineup is complete and ready to dominate full-map tournaments and 4v4 clash battles.</p>
+    <div>
+      <a href="#roster" class="btn btn-primary">Meet The 4 Players</a>
+      <a href="#challenge" class="btn btn-outline">4v4 Scrim Challenge</a>
+      <a href="https://instagram.com" target="_blank" class="btn btn-insta">📸 Follow on Instagram</a>
+    </div>
+  </header>
+
+  <section id="roster">
+    <div class="title">
+      <h2>OFFICIAL <span>4-MAN LINEUP</span></h2>
+      <p style="color:#9ca3af; font-size:0.9rem;">Tap UID to copy</p>
+    </div>
+
+    <div class="grid">
+      <!-- 1. IGL -->
+      <div class="card">
+        <span class="tag gold">IN-GAME LEADER (IGL)</span>
+        <img src="gofire.jpg" onerror="this.onerror=null; this.src='gofire.png';" alt="GOFIREFF_OFFICIAL" class="photo gold-border" />
+        <h3>GOFIREFF_OFFICIAL</h3>
+        <button class="uid-btn" onclick="copyUID('3264019127', this)">UID: 3264019127 📋</button>
+        <div class="stats">
+          <div><span>CAPTAIN</span><small>ROLE</small></div>
+          <div><span>SHOTCALLER</span><small>STYLE</small></div>
+        </div>
+      </div>
+
+      <!-- 2. RUSHER -->
+      <div class="card">
+        <span class="tag">PRIMARY RUSHER</span>
+        <img src="deadrider.jpg" onerror="this.onerror=null; this.src='deadrider.png';" alt="Deadrider" class="photo" />
+        <h3>✩Deadrider</h3>
+        <button class="uid-btn" onclick="copyUID('407405980', this)">UID: 407405980 📋</button>
+        <div class="stats">
+          <div><span>ASSAULTER</span><small>ROLE</small></div>
+          <div><span>1V4 CLUTCH</span><small>STYLE</small></div>
+        </div>
+      </div>
+
+      <!-- 3. SNIPER -->
+      <div class="card">
+        <span class="tag cyan">SNIPER / LONG RANGE</span>
+        <img src="itachi.jpg" onerror="this.onerror=null; this.src='itachi.png';" alt="ITACHI" class="photo cyan-border" />
+        <h3>?ITACHI?</h3>
+        <button class="uid-btn" onclick="copyUID('1482625783', this)">UID: 1482625783 📋</button>
+        <div class="stats">
+          <div><span>AWM / M82B</span><small>WEAPON</small></div>
+          <div><span>OVERWATCH</span><small>STYLE</small></div>
+        </div>
+      </div>
+
+      <!-- 4. SUPPORTER -->
+      <div class="card">
+        <span class="tag purple">SUPPORTER / GRENADIER</span>
+        <img src="shadow.jpg" onerror="this.onerror=null; this.src='shadow.png';" alt="SHADOW" class="photo purple-border" />
+        <h3>SHADOW</h3>
+        <button class="uid-btn" onclick="copyUID('2572855634', this)">UID: 2572855634 📋</button>
+        <div class="stats">
+          <div><span>SUPPORT</span><small>ROLE</small></div>
+          <div><span>NADE / COVER</span><small>STYLE</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenge">
+    <div class="title">
+      <h2>4V4 SCRIMS & <span>CHALLENGES</span></h2>
+    </div>
+    <div class="join-box">
+      <form onsubmit="submitForm(event)">
+        <label>YOUR SQUAD / PLAYER NAME</label>
+        <input type="text" id="ign" placeholder="Enter Squad or IGN" required />
+        <label>CAPTAIN UID</label>
+        <input type="number" id="uid" placeholder="Enter Free Fire UID" required />
+        <label>MATCH TYPE</label>
+        <select id="role">
+          <option value="4v4 Custom Clash Squad">4v4 Custom Clash Squad</option>
+          <option value="Full Map Scrims">Full Map Squad Scrims</option>
+          <option value="Substitute / Backup Tryout">Substitute / Backup Player</option>
+        </select>
+        <label>INSTAGRAM OR WHATSAPP</label>
+        <input type="text" id="contact" placeholder="@instagram or Phone Number" required />
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Challenge Request</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <a href="https://instagram.com" target="_blank" class="insta-link">📸 Instagram: @gofireff_official</a>
+    </div>
+    © 2026 <strong style="color:#ff2a5f;">NOT HUMANS ESPORTS</strong> • Led by GOFIREFF_OFFICIAL
+  </footer>
+
+  <script>
+    function copyUID(uid, btn) {
+      navigator.clipboard.writeText(uid);
+      const old = btn.innerText;
+      btn.innerText = "COPIED: " + uid + " ✅";
+      setTimeout(() => btn.innerText = old, 2000);
+    }
+    function submitForm(e) {
+      e.preventDefault();
+      alert("🔥 Request Sent to NOT HUMANS! IGL GOFIREFF_OFFICIAL will respond soon.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
